@@ -15,8 +15,7 @@ In this example, we’ll demonstrate how two threads increment the same counter 
 
 ## Full Example
 
-```
-python
+```python
 import threading
 from threading import Thread
 
