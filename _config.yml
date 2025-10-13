@@ -1,2 +1,10 @@
-theme: minima
-title: My concurrency blog
+title: Concurrent Programming in Python
+description: Notes on threads, asyncio, and processes
+# Use a remote theme so you don't need Ruby locally
+remote_theme: just-the-docs/just-the-docs
+
+# Optional: enable built-in search
+just_the_docs:
+  search_enabled: true
+
+nav_order: 1
