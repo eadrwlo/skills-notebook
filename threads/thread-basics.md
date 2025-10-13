@@ -4,4 +4,6 @@ parent: Threads
 nav_order: 1
 ---
 
-Content…
+```
+In the following sections you will find my experiments and examples for each thread synchronisation primitives.
+```
