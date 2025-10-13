@@ -15,7 +15,8 @@ In this example, we’ll demonstrate how two threads increment the same counter 
 
 ## Full Example
 
-```python
+```
+python
 import threading
 from threading import Thread
 
@@ -52,3 +53,52 @@ def main():
 
 if __name__ == '__main__':
     main()
+```
+
+---
+
+## Output
+
+Example output from running the program:
+
+```
+Before in thread 797325:  0
+Before in thread 797326:  14207
+After in thread 797325:  1920123
+After in thread 797326:  2000000
+Counter:  2000000
+```
+
+---
+
+## Explanation
+
+Without using a lock, both threads would access and modify `counter.value` at the same time, causing **lost updates** and incorrect results.  
+
+The key part is:
+
+```python
+with self.lock:
+    self.value += 1
+```
+
+This ensures only one thread at a time enters the critical section that modifies the shared variable.
+
+### Thread flow
+
+1. Both threads start almost simultaneously.
+2. Each thread increments the counter 1,000,000 times.
+3. The lock ensures increments are serialized.
+4. The final counter value equals `2,000,000`, proving all increments were applied safely.
+
+---
+
+## Key Takeaways
+
+✅ Use `threading.Lock()` whenever multiple threads modify shared state.  
+✅ Always use `with lock:` context for clean and safe locking.  
+✅ Race conditions can silently corrupt data — locks prevent that.  
+
+---
+
+Next: [Thread Synchronization with Condition Variables](./locks-and-conditions.md)
