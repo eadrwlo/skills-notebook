@@ -100,4 +100,4 @@ This ensures only one thread at a time enters the critical section that modifies
 
 ---
 
-Next: [Thread Synchronization with Condition Variables](./locks-and-conditions.md)
+Next: [Thread Synchronization with Condition Variables](./condition.md)
