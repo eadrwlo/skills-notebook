@@ -1,6 +1,7 @@
 ---
 title: Processes
-nav_order: 4
+nav_order: 2
+parent: Concurrency
 has_children: true
 ---
 
