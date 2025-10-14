@@ -1,6 +1,7 @@
-title: Concurrent Programming in Python
+title: My Skills Notes
+author: Adrian Włodarczyk
 description: Notes on threads, asyncio, and processes
-# Use a remote theme so you don't need Ruby locally
+
 remote_theme: just-the-docs/just-the-docs
 
 # Optional: enable built-in search
