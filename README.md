@@ -1,57 +1,33 @@
 <header>
 
-<!--
-  <<< Author notes: Course header >>>
-  Include a 1280×640 image, course title in sentence case, and a concise description in emphasis.
-  In your repository settings: enable template repository, add your 1280×640 social image, auto delete head branches.
-  Add your open source license, GitHub uses MIT license.
--->
+# GitHub Page for documenting my epxeriments
 
-# GitHub Pages
-
-_Create a site or blog from your GitHub repositories with GitHub Pages._
 
 </header>
 
-<!--
-  <<< Author notes: Finish >>>
-  Review what we learned, ask for feedback, provide next steps.
--->
 
-## Finish
+## 
 
-_Congratulations friend, you've completed this course!_
+I will be collecting here any new technologies which I would like to consider as my skills.
+
 
 <img src=https://octodex.github.com/images/constructocat2.jpg alt=celebrate width=300 align=right>
 
-Your blog is now live and has been deployed!
 
-Here's a recap of all the tasks you've accomplished in your repository:
+### Why is it created?
 
-- You enabled GitHub Pages.
-- You selected a theme using the config file.
-- You learned about proper directory format and file naming conventions in Jekyll.
-- You created your first blog post with Jekyll!
+### Why does this exist?
 
-### What's next?
+Over the years, I've dabbled in more technologies than I can count (and, let's be honest, remember). My memory is like RAM—fast, but things disappear after a reboot! Too often, I find myself Googling the same "simple" things I once knew by heart. Maybe they're too basic, or maybe I just didn't think they were important enough to commit to long-term storage.
 
-- Keep working on your GitHub Pages site... we love seeing what you come up with!
-- We'd love to hear what you thought of this course [in our discussion board](https://github.com/orgs/skills/discussions/categories/github-pages).
-- [Take another GitHub Skills course](https://github.com/skills).
-- [Read the GitHub Getting Started docs](https://docs.github.com/en/get-started).
-- To find projects to contribute to, check out [GitHub Explore](https://github.com/explore).
+So, I created this Notebook as my personal tech portfolio and memory bank. If you see something here, you can bet I've explored it thoroughly and taken the time to organize my thoughts. Consider this my way of future-proofing my brain—and maybe giving you a shortcut or two along the way!
 
 <footer>
 
-<!--
-  <<< Author notes: Footer >>>
-  Add a link to get support, GitHub status page, code of conduct, license link.
--->
-
 ---
 
-Get help: [Post in our discussion board](https://github.com/orgs/skills/discussions/categories/github-pages) &bull; [Review the GitHub status page](https://www.githubstatus.com/)
 
-&copy; 2023 GitHub &bull; [Code of Conduct](https://www.contributor-covenant.org/version/2/1/code_of_conduct/code_of_conduct.md) &bull; [MIT License](https://gh.io/mit)
+&copy; 2025 Adrian Włodarczyk
+&bull; [MIT License](https://gh.io/mit)
 
 </footer>
