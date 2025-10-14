@@ -19,51 +19,74 @@ import threading
 import time
 from time import sleep
 
-def producer(condition: threading.Condition, items: list):
-	print(f"Producer started")
-	sleep(20)
-	for i in range(10):
-		with condition:
-			items.append(i)
-			print(f"Item {i} is produced!")
-			condition.notify()
-		time.sleep(1)
 
-	with condition:
-		print(f"Finished producing items!")
-		items.append(None)
-		condition.notify()
+def producer(condition: threading.Condition, items: list):
+    print(f"Producer started")
+    sleep(20)
+    for i in range(10):
+        with condition:
+            items.append(i)
+            print(f"Item {i} is produced!")
+            condition.notify()
+        time.sleep(1)
+
+    with condition:
+        print(f"Finished producing items!")
+        items.append(None)
+        condition.notify()
+
 
 def consumer(condition: threading.Condition, items: list):
-	print(f"Starting consumer.")
-	while True:
-		with condition:
-			while not items:
-				print(f"Consumer is waiting for items.")
-				if (condition.wait(timeout=10)):
-					print("Notify received!")
-				else:
-					print("Timed out. Waiting next 10s!")
-			item = items.pop(0)
-			if item is None:
-				print(f"None object received which means no more data to procees! Breaking...")
-				break
-			print(f"Consumer received: {item}")
-		time.sleep(2)
+    print(f"Starting consumer.")
+    sleep(2)
+    while True:
+        with condition:
+            while not items:
+                print(f"Consumer is waiting for items.")
+                if (condition.wait(timeout=10)):
+                    print("Notify received!")
+                else:
+                    print("Timed out. Waiting next 10s!")
+            item = items.pop(0)
+            if item is None:
+                print(f"None object received which means no more data to procees! Breaking...")
+                break
+            print(f"Consumer received: {item}")
+        time.sleep(2)
+
+def consumer_waiting_for(condition: threading.Condition, items: list):
+    print(f"Starting consumer.")
+    sleep(2)
+    while True:
+        with condition:
+            print(f"Consumer is waiting for items.")
+            if (condition.wait_for(lambda: len(items) > 0, timeout=10)):
+                print("Notify received!")
+            else:
+                print("Timed out. Waiting next 10s!")
+                continue
+            item = items.pop(0)
+            if item is None:
+                print(f"None object received which means no more data to procees! Breaking...")
+                break
+            print(f"Consumer received: {item}")
+        time.sleep(2)
+
+
 
 def main():
-	condition = threading.Condition()
-	items = []
-	producer_thread = threading.Thread(target=producer, args=(condition, items))
-	consumer_thread = threading.Thread(target=consumer, args=(condition, items))
-	producer_thread.start()
-	consumer_thread.start()
+    condition = threading.Condition()
+    items = []
+    producer_thread = threading.Thread(target=producer, args=(condition, items))
+    consumer_thread = threading.Thread(target=consumer_waiting_for, args=(condition, items))
+    producer_thread.start()
+    consumer_thread.start()
 
-	producer_thread.join()
-	consumer_thread.join()
+    producer_thread.join()
+    consumer_thread.join()
 
 if __name__ == "__main__":
-	main()
+    main()
 ```
 
 ---
